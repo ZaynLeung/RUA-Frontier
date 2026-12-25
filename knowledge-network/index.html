@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c24">
+  <meta name="description" content="Robot-Use Agent 中文研究图谱：闭环方法、论文时间线、公司岗位快照。">
+  <title>RUA Frontier · 机器人使用智能体图谱</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="shell topbar">
+    <a class="mark" href="./index.html"><span aria-hidden="true">R//</span> RUA FRONTIER</a>
+    <nav aria-label="页面导航"><a href="#map">运行闭环</a><a href="#timeline">研究时间线</a><a href="#careers">岗位档案</a></nav>
+    <a class="repo" href="https://github.com/ZaynLeung/RUA-Frontier">GitHub ↗</a>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow"><span class="pulse"></span> ROBOT-USE AGENT / 知识图谱</p>
+        <h1 id="hero-title">模型如何<br>使用<span>机器人？</span></h1>
+        <p class="intro">从一次真实或模拟的执行反馈开始。沿着运行闭环、研究时间线和岗位快照，区分正在发生的技术变化与仍未验证的主张。</p>
+        <div class="hero-links"><a class="cta" href="#map">探索闭环 ↓</a><a class="plain" data-doc="docs/concepts.md">中文概念入门 ↗</a></div>
+      </div>
+      <aside class="summary" aria-label="本库研究概览">
+        <p class="eyebrow">FIELD NOTES / 档案概览</p>
+        <p class="metric" id="research-count">—</p><p class="metric-label">研究里程碑与项目记录</p>
+        <p class="metric" id="snapshot-count">—</p><p class="metric-label">岗位历史快照（按核验时间）</p>
+        <p class="fine">不同基准的分数不做横向排名。</p>
+      </aside>
+    </section>
+    <noscript><p class="warning">需要 JavaScript 显示交互图谱；也可阅读 <a href="https://github.com/ZaynLeung/RUA-Frontier">GitHub 中文正文</a>。</p></noscript>
+    <p class="warning" id="data-error" hidden>数据未加载：请确认页面与 data.js 在同一目录，或在仓库根目录重新生成数据。</p>
+    <section class="section" id="map" aria-labelledby="map-title">
+      <div class="section-head"><div><p class="eyebrow">01 / SYSTEM MAP</p><h2 id="map-title">运行闭环</h2></div><p>先看反馈回到哪里，再比较模型插在哪一层。以下结构是本库示意，不是某个产品架构。</p></div>
+      <div class="map-grid">
+        <div class="diagram" aria-label="四段运行闭环">
+          <div class="diagram-label">RUA / CONTROL LOOP <span>编辑归类</span></div>
+          <div class="nodes" id="nodes"></div>
+          <div class="feedback-line" aria-hidden="true">↶ <span>新观测与成败信号返回智能体</span> ─────────</div>
+        </div>
+        <div class="detail" id="stage-detail" aria-live="polite"></div>
+      </div>
+      <div class="route-header"><h3>行动接口对照</h3><a class="plain" data-doc="docs/methods.md">完整方法对照 ↗</a></div>
+      <div class="routes" id="routes"></div>
+    </section>
+    <section class="section" id="timeline" aria-labelledby="timeline-title">
+      <div class="section-head"><div><p class="eyebrow">02 / RESEARCH TIMELINE</p><h2 id="timeline-title">研究时间线</h2></div><p>按首发日排列。前置工作不等于直接传承；可信度标注对应证据来源，而非复现结论。</p></div>
+      <p class="term-note"><strong>命名线索 ≠ 技术起点：</strong>Phillip Isola 的 MIT 个人随笔在搜索索引署期 2026-09-07（C，原页抓取受限）；清华大学与 UC Berkeley 的 uni-robot-agent 预印本于 2026-11-01 明确使用 RUAs（B，Jiarui Yuan 等）。<a data-doc="research/notes.md">查看术语证据 ↗</a></p>
+      <div class="filters">
+        <label>搜索研究<input type="search" id="research-query" placeholder="例如 ROS 2、Neso、闭环"></label>
+        <label>研究范围<select id="research-kind"><option value="all">全部</option><option value="project">RUA 与代表项目</option><option value="foundation">前置与相邻工作</option></select></label>
+        <label>时间顺序<select id="research-order"><option value="new">最近优先</option><option value="old">从早到晚</option></select></label>
+      </div>
+      <p class="result" id="research-result" role="status"></p><ol class="timeline" id="research-list"></ol>
+    </section>
+    <section class="section" id="careers" aria-labelledby="careers-title">
+      <div class="section-head"><div><p class="eyebrow">03 / CAREER SNAPSHOTS</p><h2 id="careers-title">岗位档案</h2></div><p>按核验时间切换，不把历史快照当成今天仍在招。需求与分类不代表雇主已采用 RUA。</p></div>
+      <div class="filters">
+        <label>核验快照<select id="snapshot"></select></label>
+        <label>公司<select id="company"><option value="all">全部公司</option></select></label>
+        <label>状态<select id="job-status"><option value="all">所有状态</option><option value="open">可确认公开在招</option><option value="unlisted">原链接不再公开</option><option value="unknown">无法确认在招</option><option value="pool">人才库／常设征集</option></select></label>
+        <label>岗位技能<input type="search" id="job-query" placeholder="例如 VLM、Python、训练"></label>
+      </div>
+      <div class="career-meta"><p class="result" id="jobs-result" role="status"></p><a class="plain" id="snapshot-link">打开完整快照 ↗</a></div><ul class="jobs" id="job-list"></ul>
+    </section>
+  </main>
+  <footer class="shell footer"><p>RUA FRONTIER <span>·</span> v1.0.0</p><a data-doc=".agents/README.md">维护与补充 ↗</a><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>
